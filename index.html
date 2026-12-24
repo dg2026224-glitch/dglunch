@@ -4,200 +4,120 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>두근두근 급식실</title>
-
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #e85d75;
-      --primary-light: #fff0f3;
-      --primary-border: #f8cbd3;
-      --bg: #fff8f9;
-      --card: #ffffff;
-      --text: #333333;
-      --subtext: #6e6e73;
-      --shadow: 0 8px 24px rgba(232, 93, 117, 0.08);
+      --main: #c9704f;
+      --soft: #fdeee3;
+      --line: #f1dccb;
+      --bg: #fbf5ec;
+      --card: #fffdf9;
+      --text: #5a4438;
+      --sub: #947c6d;
+      --shadow: 0 10px 28px rgba(150, 100, 60, 0.10);
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif;
+      font-family: "Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
       max-width: 560px;
       margin: 0 auto;
       padding: 28px 16px 48px;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.6;
     }
-
-    header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      color: var(--primary);
-      font-size: 28px;
-      margin: 0 0 8px;
-      letter-spacing: -0.5px;
-    }
-
-    #info {
-      color: var(--subtext);
-      font-size: 14px;
-      margin: 0;
-    }
-
-    /* 영양정보 카드 */
-    .nutrition-card {
+    header { text-align: center; margin-bottom: 22px; }
+    h1 { color: var(--main); font-size: 30px; margin: 0 0 6px; }
+    h2 { font-size: 17px; margin: 0; }
+    #info { color: var(--sub); font-size: 14px; margin: 0; }
+    .card {
       background: var(--card);
-      border-radius: 18px;
-      padding: 16px 18px;
+      border: 2px solid var(--line);
+      border-radius: 26px;
+      padding: 18px;
       margin-bottom: 18px;
       box-shadow: var(--shadow);
-      border: 1px solid #f7e4e8;
-      display: none;
     }
-
-    .nutrition-header {
+    #nutritionBox { display: none; }
+    .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed #f2d5dc;
+      gap: 8px;
+      margin-bottom: 10px;
     }
-
-    .nutrition-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
     .cal-badge {
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 4px 10px;
+      background: var(--soft);
+      color: var(--main);
+      padding: 4px 12px;
       border-radius: 999px;
-      border: 1px solid var(--primary-border);
+      font-size: 14px;
     }
-
     .nutrition-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
-
     .nut-item {
-      background: #fafafa;
-      border-radius: 10px;
-      padding: 8px 10px;
+      background: var(--soft);
+      border-radius: 18px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 2px;
     }
-
-    .nut-name {
-      font-size: 11px;
-      color: var(--subtext);
-    }
-
-    .nut-val {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    /* 메뉴 리스트 카드 */
-    .menu-card {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 8px 18px;
-      box-shadow: var(--shadow);
-      border: 1px solid #f7e4e8;
-    }
-
+    .nut-name { font-size: 13px; color: var(--sub); }
+    .nut-val { font-size: 18px; color: var(--main); }
+    .nut-desc { font-size: 12px; color: var(--sub); word-break: keep-all; }
     .row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 14px 4px;
-      border-bottom: 1px solid #f3f3f3;
+      padding: 13px 4px;
+      border-bottom: 2px dotted var(--line);
     }
-
-    .row:last-child {
-      border-bottom: none;
-    }
-
-    .menu-name {
-      font-size: 16px;
-      font-weight: 500;
-      word-break: keep-all;
-    }
-
+    .row:last-child { border-bottom: none; }
+    .menu-name { font-size: 17px; word-break: keep-all; }
     button {
       flex-shrink: 0;
+      font-family: inherit;
       font-size: 15px;
-      font-weight: 600;
-      padding: 8px 14px;
+      padding: 7px 15px;
+      border: 2px solid var(--line);
       border-radius: 999px;
-      border: 1px solid var(--primary-border);
       background: var(--card);
-      color: var(--primary);
+      color: var(--main);
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      transition: 0.2s;
     }
-
-    button:hover:not(:disabled) {
-      background: var(--primary-light);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(232, 93, 117, 0.15);
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.95);
-    }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: wait;
-    }
-
-    .empty-msg {
-      text-align: center;
-      color: var(--subtext);
-      padding: 24px 0;
-      font-size: 14px;
-    }
+    button:hover:not(:disabled) { background: var(--soft); transform: translateY(-2px); }
+    button:disabled { opacity: 0.55; cursor: wait; }
+    .empty-msg { text-align: center; color: var(--sub); }
   </style>
 </head>
 
 <body>
   <header>
-    <h1>🍱 두근두근 급식실</h1>
+    <h1>🧸 두근두근 급식실</h1>
     <p id="info">오늘 메뉴를 불러오는 중…</p>
   </header>
 
-  <section id="nutritionBox" class="nutrition-card">
-    <div class="nutrition-header">
-      <span class="nutrition-title">📊 영양정보</span>
-      <span id="calBadge" class="cal-badge">0 kcal</span>
-    </div>
-    <div id="nutritionGrid" class="nutrition-grid"></div>
-  </section>
-
-  <main class="menu-card">
+  <main class="card">
+    <h2>🍚 따끈한 메뉴</h2>
     <div id="menus">
       <p class="empty-msg">메뉴를 준비하고 있어요…</p>
     </div>
   </main>
 
+  <section id="nutritionBox" class="card">
+    <div class="card-header">
+      <h2>🌱 영양정보</h2>
+      <span id="calBadge" class="cal-badge"></span>
+    </div>
+    <div id="nutritionGrid" class="nutrition-grid"></div>
+  </section>
+
   <script>
-    // 구글 시트 웹 앱 주소
     const SHEET_URL =
       "https://script.google.com/macros/s/AKfycbyC647RYWlVk5taWvcsO2KojbF6TwgoDa50qdLGGzzTITZkfYbZeV8pAOJY-gZCmRGN/exec";
 
@@ -222,135 +142,124 @@
     const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
     const DAY = 24 * 60 * 60 * 1000;
 
-    const ymd = date =>
-      date.toLocaleDateString("sv-SE", {
-        timeZone: "Asia/Seoul"
-      }).replaceAll("-", "");
+    // 영양소별 설명
+    const DESCRIPTIONS = {
+      "탄수화물": "몸과 뇌의 주요 에너지원",
+      "단백질": "근육 등 몸을 구성",
+      "지방": "에너지 저장과 세포막 구성",
+      "비타민A": "눈 건강과 면역에 도움",
+      "티아민": "탄수화물의 에너지 대사에 도움",
+      "리보플라빈": "에너지 대사에 도움",
+      "비타민C": "항산화와 철 흡수에 도움",
+      "칼슘": "뼈와 치아를 구성",
+      "철분": "혈액의 산소 운반에 필요"
+    };
 
-    // 최근 급식 + 칼로리 + 영양정보 불러오기
+    const ymd = date =>
+      date.toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
+
     async function getMeal() {
       for (let week = 0; week < 15; week++) {
         const end = new Date(Date.now() - 7 * week * DAY);
-
         const params = new URLSearchParams({
           Type: "json",
           ATPT_OFCDC_SC_CODE: "B10",
           SD_SCHUL_CODE: "7010073",
           MMEAL_SC_CODE: "2",
-          MLSV_FROM_YMD: ymd(
-            new Date(end.getTime() - 6 * DAY)
-          ),
+          MLSV_FROM_YMD: ymd(new Date(end.getTime() - 6 * DAY)),
           MLSV_TO_YMD: ymd(end)
         });
 
-        const data = await (
-          await fetch(NEIS + "?" + params)
-        ).json();
+        const res = await fetch(NEIS + "?" + params);
+        if (!res.ok) throw new Error("급식 API 오류: " + res.status);
+        const data = await res.json();
 
-        if (!data.mealServiceDietInfo) continue;
+        if (!data.mealServiceDietInfo) {
+          if (data.RESULT && data.RESULT.CODE !== "INFO-200") {
+            throw new Error(data.RESULT.MESSAGE);
+          }
+          continue;
+        }
 
         const row = data.mealServiceDietInfo[1].row.at(-1);
 
         const menus = row.DDISH_NM
           .split("<br/>")
-          .map(item =>
-            item.replace(/\*|\([0-9.\s]*\)/g, "").trim()
-          )
-          .filter(item => item);
+          .map(item => item.replace(/\*|\([0-9.\s]*\)/g, "").trim())
+          .filter(Boolean);
 
-        // 영양정보 문자열 파싱 (예: "탄수화물(g) : 95.3<br/>단백질(g) : 28.4")
+        // "탄수화물(g) : 95.3" → 이름, 값, 단위로 분리
         const nutrients = (row.NTR_INFO || "")
           .split("<br/>")
-          .map(line => line.trim())
-          .filter(Boolean)
           .map(line => {
-            const [name, val] = line.split(":").map(s => s.trim());
-            return { name, val };
+            const [label = "", value = ""] = line.split(":").map(s => s.trim());
+            const name = label.split("(")[0].trim();
+            const unit = label.match(/\((.*)\)/)?.[1] || "";
+            return { name, value, unit };
           })
-          .filter(item => item.name && item.val);
+          .filter(item => item.name && item.value);
 
-        return {
-          day: row.MLSV_YMD,
-          menus: menus,
-          calInfo: row.CAL_INFO || "",
-          nutrients: nutrients
-        };
+        return { day: row.MLSV_YMD, menus, calInfo: row.CAL_INFO || "", nutrients };
       }
-
       return null;
     }
 
-    // 날짜 안내
     function label(day) {
-      const date =
-        `${Number(day.slice(4, 6))}월 ${Number(day.slice(6, 8))}일`;
-
+      const date = `${Number(day.slice(4, 6))}월 ${Number(day.slice(6, 8))}일`;
       return day === ymd(new Date())
-        ? `오늘(${date}) 점심입니다.`
-        : `오늘은 급식이 없어 최근 급식(${date})을 보여 줍니다.`;
+        ? `오늘(${date}) 점심이에요.`
+        : `오늘은 급식이 없어 최근 급식(${date})을 보여 드려요.`;
     }
 
-    // 영양정보 화면 그리기
     function drawNutrition(calInfo, nutrients) {
-      const box = document.getElementById("nutritionBox");
-      const badge = document.getElementById("calBadge");
+      if (!calInfo && nutrients.length === 0) return;
+
+      document.getElementById("calBadge").textContent = calInfo || "열량 정보 없음";
       const grid = document.getElementById("nutritionGrid");
-
-      if (!calInfo && nutrients.length === 0) {
-        box.style.display = "none";
-        return;
-      }
-
-      badge.textContent = calInfo || "칼로리 정보 없음";
       grid.innerHTML = "";
 
       for (const item of nutrients) {
         const div = document.createElement("div");
         div.className = "nut-item";
 
-        const name = document.createElement("span");
-        name.className = "nut-name";
-        name.textContent = item.name;
+        const texts = [
+          ["nut-name", item.name],
+          ["nut-val", `${item.value} ${item.unit}`],
+          ["nut-desc", DESCRIPTIONS[item.name] || ""]
+        ];
 
-        const val = document.createElement("span");
-        val.className = "nut-val";
-        val.textContent = item.val;
-
-        div.append(name, val);
+        for (const [className, text] of texts) {
+          const span = document.createElement("span");
+          span.className = className;
+          span.textContent = text;
+          div.append(span);
+        }
         grid.append(div);
       }
 
-      box.style.display = "block";
+      document.getElementById("nutritionBox").style.display = "block";
     }
 
-    // 메뉴별 하트 수
     let hearts = {};
 
-    // 하트 버튼을 눌렀을 때 실행
     async function addHeart(menu, day, button, menus) {
       if (button.disabled) return;
       button.disabled = true;
 
       try {
-        const result = await callSheet({
-          date: day,
-          menu: menu
-        });
-
+        const result = await callSheet({ date: day, menu: menu });
         if (!result.ok) return;
-
         hearts = result.counts || {};
-        draw(menus, day); // 전체 메뉴 하트 수 갱신
+        draw(menus, day);
       } catch (error) {
         document.getElementById("info").textContent =
-          "하트 저장에 실패했습니다. 다시 시도해 주세요.";
+          "하트 저장에 실패했어요. 다시 시도해 주세요.";
       } finally {
         button.disabled = false;
       }
     }
 
-    // 메뉴 화면 그리기
-    function draw(menus, day) {
+    function draw(menus, day, loading = false) {
       const box = document.getElementById("menus");
       box.innerHTML = "";
 
@@ -363,17 +272,15 @@
         name.textContent = menu;
 
         const button = document.createElement("button");
-        button.textContent = `❤️ ${hearts[menu] || 0}`;
-        button.onclick = () => {
-          addHeart(menu, day, button, menus);
-        };
+        button.textContent = loading ? "🧡 …" : `🧡 ${hearts[menu] || 0}`;
+        button.disabled = loading;
+        button.onclick = () => addHeart(menu, day, button, menus);
 
         row.append(name, button);
         box.append(row);
       }
     }
 
-    // 급식 및 시트 데이터 불러오기
     async function start() {
       const info = document.getElementById("info");
 
@@ -381,37 +288,28 @@
         const meal = await getMeal();
 
         if (!meal) {
-          info.textContent = "급식을 찾지 못했습니다.";
+          info.textContent = "급식을 찾지 못했어요.";
           document.getElementById("menus").innerHTML =
-            '<p class="empty-msg">최근 급식 정보가 없습니다.</p>';
+            '<p class="empty-msg">최근 급식 정보가 없어요.</p>';
           return;
         }
 
-        // 영양정보 먼저 표시
         drawNutrition(meal.calInfo, meal.nutrients);
+        info.textContent = label(meal.day) + " 하트를 불러오는 중…";
+        draw(meal.menus, meal.day, true);
 
-        // 구글 시트에서 기존 하트 수 가져오기
-        const result = await callSheet({
-          date: meal.day
-        });
+        const result = await callSheet({ date: meal.day });
+        if (result.ok) hearts = result.counts || {};
 
-        if (result.ok) {
-          info.textContent =
-            label(meal.day) + " 좋아하는 메뉴에 하트를 눌러 주세요.";
-          hearts = result.counts || {};
-        } else {
-          info.textContent =
-            label(meal.day) + " (하트 정보를 불러오지 못했습니다.)";
-        }
-
-        // 시트 연결 여부와 관계없이 메뉴 출력
+        info.textContent = label(meal.day) +
+          (result.ok ? " 좋아하는 메뉴에 하트를 눌러 주세요." : " (하트 정보를 불러오지 못했어요.)");
         draw(meal.menus, meal.day);
 
       } catch (error) {
-        info.textContent =
-          "급식 또는 시트에 연결하지 못했습니다. 잠시 뒤 새로고침하세요.";
+        console.error(error);
+        info.textContent = "급식을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.";
         document.getElementById("menus").innerHTML =
-          '<p class="empty-msg">데이터를 불러오지 못했습니다.</p>';
+          '<p class="empty-msg">데이터를 불러오지 못했어요.</p>';
       }
     }
 
